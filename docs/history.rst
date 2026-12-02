@@ -132,3 +132,9 @@ Added features
 
 - Add support for Django 5.0, 5.1 and 5.2. Now it supports Django>=3.2,<6.0
 - Fixed `TypeError` from `Model._save_parents()` on Django 5.0+, which now requires a `force_insert` argument
+
+0.11.0 (2026-12-02)
+-------------------
+
+- Change `ModeratedObject.object_pk` to `PositiveBigIntegerField`. On PostgreSQL with Django 5.0+, joins between a model with a `BigAutoField` primary key and `ModeratedObject` no longer cast `object_pk`, so they can use its index again
+- Migration `0006` changes the column type, which rewrites the `moderation_moderatedobject` table on PostgreSQL
